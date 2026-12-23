@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d1b">
+  <title>Fashion Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="logo">FASHION <span>ARENA</span></div>
+    <div class="player-info">
+      <span>🪙 <b id="coins">500</b> FC</span>
+      <span id="playerRank">🥉 Bronce</span>
+    </div>
+  </header>
+
+  <nav class="navigation">
+    <button class="nav-btn active" data-page="home">Inicio</button>
+    <button class="nav-btn" data-page="characters">Personajes</button>
+    <button class="nav-btn" data-page="wardrobe">Armario</button>
+    <button class="nav-btn" data-page="store">Tienda</button>
+    <button class="nav-btn" data-page="contest">Concurso</button>
+    <button class="nav-btn" data-page="profile">Mi perfil</button>
+  </nav>
+
+  <main>
+    <!-- INICIO -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <p class="eyebrow">EL ESCENARIO ES TUYO</p>
+        <h1>Bienvenido a<br><span>Fashion Arena</span></h1>
+        <p>Crea tu estilo. Desfila. Compite. Conviértete en una leyenda.</p>
+        <button class="primary-btn" data-go="characters">
+          PERSONALIZAR PERSONAJE
+        </button>
+      </div>
+
+      <div class="section-heading">
+        <h2>Tu progreso</h2>
+        <span id="homeRank">Bronce</span>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span>🏆</span>
+          <h3 id="wins">0</h3>
+          <p>Concursos ganados</p>
+        </article>
+        <article class="stat-card">
+          <span>🎖️</span>
+          <h3 id="points">0</h3>
+          <p>Puntos de moda</p>
+        </article>
+        <article class="stat-card">
+          <span>👗</span>
+          <h3 id="characterCount">5</h3>
+          <p>Personajes</p>
+        </article>
+      </div>
+
+      <div class="feature-card">
+        <div>
+          <p class="eyebrow">COMPETENCIA DIARIA</p>
+          <h2>La gran pasarela</h2>
+          <p>50 participantes. Un escenario. Un ganador.</p>
+          <button class="primary-btn" data-go="contest">Ver concurso</button>
+        </div>
+        <div class="feature-icon">✨</div>
+      </div>
+    </section>
+
+    <!-- PERSONAJES -->
+    <section id="characters" class="page">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TU COLECCIÓN</p>
+          <h1>Mis personajes</h1>
+        </div>
+        <span id="selectedName">Valentina</span>
+      </div>
+
+      <div id="characterList" class="character-grid"></div>
+
+      <div class="editor-card">
+        <h2>Personalizar personaje</h2>
+
+        <label for="characterName">Nombre</label>
+        <input id="characterName" type="text" maxlength="20"
+          placeholder="Nombre del personaje">
+
+        <label for="hairStyle">Estilo de cabello</label>
+        <select id="hairStyle">
+          <option value="Largo">Largo</option>
+          <option value="Corto">Corto</option>
+          <option value="Rizado">Rizado</option>
+          <option value="Moderno">Moderno</option>
+        </select>
+
+        <label for="hairColor">Color de cabello</label>
+        <select id="hairColor">
+          <option value="Negro">Negro</option>
+          <option value="Castaño">Castaño</option>
+          <option value="Rubio">Rubio</option>
+          <option value="Rojo">Rojo</option>
+          <option value="Azul">Azul</option>
+        </select>
+
+        <label for="eyeColor">Color de ojos</label>
+        <select id="eyeColor">
+          <option value="Marrón">Marrón</option>
+          <option value="Azul">Azul</option>
+          <option value="Verde">Verde</option>
+          <option value="Gris">Gris</option>
+        </select>
+
+        <label for="outfit">Vestuario</label>
+        <select id="outfit">
+          <option value="Elegante">Elegante</option>
+          <option value="Urbano">Urbano</option>
+          <option value="Deportivo">Deportivo</option>
+          <option value="De gala">De gala</option>
+        </select>
+
+        <button class="primary-btn" id="saveCharacter">
+          GUARDAR CAMBIOS
+        </button>
+
+        <h3>Añadir otro personaje</h3>
+        <button class="secondary-btn" id="addCharacter">
+          + Crear personaje
+        </button>
+
+        <h3>Importar fotografía</h3>
+        <p class="small-text">
+          Puedes cargar una foto para usarla como referencia visual.
+          Necesitas permiso de la persona si es alguien real.
+        </p>
+        <input id="photoUpload" type="file" accept="image/*">
+        <img id="photoPreview" alt="Vista previa de la fotografía"
+          class="photo-preview">
+      </div>
+    </section>
+
+    <!-- ARMARIO -->
+    <section id="wardrobe" class="page">
+      <p class="eyebrow">TU ESTILO, TUS REGLAS</p>
+      <h1>Mi armario</h1>
+      <div id="wardrobeItems" class="item-grid"></div>
+    </section>
+
+    <!-- TIENDA -->
+    <section id="store" class="page">
+      <p class="eyebrow">FASHION ARENA STORE</p>
+      <h1>Tienda de moda</h1>
+      <p class="small-text">
+        Esta versión es una demostración. No realiza pagos reales.
+      </p>
+
+      <div class="store-category">
+        <h2>Artículos especiales</h2>
+        <div id="storeItems" class="item-grid"></div>
+      </div>
+
+      <div class="vip-card">
+        <p class="eyebrow">COLECCIÓN ESPECIAL</p>
+        <h2>THE FASHION EMPEROR</h2>
+        <p>Un conjunto exclusivo de la colección VIP.</p>
+        <h3>US$499.99</h3>
+        <p class="small-text">Concepto visual. Sin compras ni pagos reales.</p>
+      </div>
+    </section>
+
+    <!-- CONCURSO -->
+    <section id="contest" class="page">
+      <p class="eyebrow">FASHION ARENA PRESENTA</p>
+      <h1>La gran pasarela</h1>
+
+      <div class="contest-banner">
+        <div class="runway-icon">👠</div>
+        <h2>Concurso diario</h2>
+        <p>50 participantes en una competencia de estilo.</p>
+        <p><b>Tema:</b> Elegancia de gala</p>
+        <button class="primary-btn" id="enterContest">
+          PARTICIPAR EN LA PASARELA
+        </button>
+      </div>
+
+      <div id="contestResult" class="result-card">
+        <h2>Tu resultado aparecerá aquí</h2>
+        <p>Participa para probar la competencia de demostración.</p>
+      </div>
+
+      <p class="small-text">
+        Los resultados de esta versión son simulados.
+        Todavía no hay jugadores reales ni multijugador.
+      </p>
+    </section>
+
+    <!-- PERFIL -->
+    <section id="profile" class="page">
+      <p class="eyebrow">TU HISTORIA EN LA MODA</p>
+      <h1>Mi perfil</h1>
+
+      <div class="profile-card">
+        <div class="profile-avatar">👑</div>
+        <h2>Fashion Star</h2>
+        <p id="profileRank">Rango: Bronce</p>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <h3 id="profileWins">0</h3>
+            <p>Victorias</p>
+          </article>
+          <article class="stat-card">
+            <h3 id="profilePoints">0</h3>
+            <p>Puntos</p>
+          </article>
+          <article class="stat-card">
+            <h3 id="profileContests">0</h3>
+            <p>Participaciones</p>
+          </article>
+        </div>
+      </div>
+
+      <h2>Rangos</h2>
+      <div class="rank-list">
+        <p>🥉 Bronce</p>
+        <p>🥈 Plata</p>
+        <p>🥇 Oro</p>
+        <p>💎 Platino</p>
+        <p>💠 Diamante</p>
+        <p>👑 Maestro</p>
+        <p>🏆 Leyenda</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>FASHION ARENA © 2026</p>
+    <p>Tu estilo. Tu escenario. Tu leyenda.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
