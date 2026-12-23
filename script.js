@@ -1,4 +1,4 @@
-index.html
+
 const defaultCharacters = [
   { id: 1, name: "Valentina", style: "Elegante", hair: "Largo", hairColor: "Castaño", eyes: "Marrón" },
   { id: 2, name: "Alexander", style: "Urbano", hair: "Corto", hairColor: "Negro", eyes: "Azul" },
