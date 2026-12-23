@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fashion Arena</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>👑 Fashion Arena</h1>
+  <p>🪙 <span id="coins">500</span> FC</p>
+  <p>Rango: <span id="playerRank">Bronce</span></p>
+</header>
+
+<nav>
+  <button class="nav-btn active" data-page="home">Inicio</button>
+  <button class="nav-btn" data-page="characters">Personajes</button>
+  <button class="nav-btn" data-page="editor">Editor</button>
+  <button class="nav-btn" data-page="wardrobe">Armario</button>
+  <button class="nav-btn" data-page="store">Tienda</button>
+  <button class="nav-btn" data-page="contest">Pasarela</button>
+  <button class="nav-btn" data-page="profile">Perfil</button>
+</nav>
+
+<main>
+  <section id="home" class="page active">
+    <h2>Bienvenido a Fashion Arena</h2>
+    <p>Rango: <span id="homeRank">Bronce</span></p>
+    <p>Victorias: <span id="wins">0</span></p>
+    <p>Puntos: <span id="points">0</span></p>
+    <p>Personajes: <span id="characterCount">5</span></p>
+    <button data-go="contest">Entrar a la pasarela</button>
+    <button data-go="characters">Ver personajes</button>
+  </section>
+
+  <section id="characters" class="page">
+    <h2>Mis personajes</h2>
+    <div id="characterList"></div>
+    <button id="addCharacter">+ Nuevo personaje</button>
+  </section>
+
+  <section id="editor" class="page">
+    <h2>Editar: <span id="selectedName"></span></h2>
+
+    <label>Nombre</label>
+    <input id="characterName" type="text">
+
+    <label>Pelo</label>
+    <select id="hairStyle">
+      <option>Largo</option>
+      <option>Corto</option>
+      <option>Rizado</option>
+      <option>Moderno</option>
+    </select>
+
+    <label>Color de pelo</label>
+    <select id="hairColor">
+      <option>Castaño</option>
+      <option>Negro</option>
+      <option>Rojo</option>
+      <option>Rubio</option>
+    </select>
+
+    <label>Ojos</label>
+    <select id="eyeColor">
+      <option>Marrón</option>
+      <option>Azul</option>
+      <option>Verde</option>
+      <option>Gris</option>
+    </select>
+
+    <label>Estilo</label>
+    <select id="outfit">
+      <option>Elegante</option>
+      <option>Urbano</option>
+      <option>Creativo</option>
+      <option>Deportivo</option>
+      <option>De gala</option>
+    </select>
+
+    <label>Foto</label>
+    <input id="photoUpload" type="file" accept="image/*">
+    <img id="photoPreview" style="display:none;max-width:100%">
+
+    <button id="saveCharacter">Guardar personaje</button>
+  </section>
+
+  <section id="wardrobe" class="page">
+    <h2>Mi armario</h2>
+    <div id="wardrobeItems"></div>
+  </section>
+
+  <section id="store" class="page">
+    <h2>Tienda</h2>
+    <div id="storeItems"></div>
+  </section>
+
+  <section id="contest" class="page">
+    <h2>Pasarela</h2>
+    <p>Compite contra 50 participantes.</p>
+    <button id="enterContest">PARTICIPAR</button>
+    <div id="contestResult"></div>
+  </section>
+
+  <section id="profile" class="page">
+    <h2>Mi perfil</h2>
+    <p id="profileRank">Rango: Bronce</p>
+    <p>Victorias: <span id="profileWins">0</span></p>
+    <p>Puntos: <span id="profilePoints">0</span></p>
+    <p>Concursos: <span id="profileContests">0</span></p>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
